@@ -1,0 +1,3 @@
+# Phase 3: IANA Europe/London time-zone data on Windows.
+# Linux/macOS commonly already provide the zoneinfo database.
+tzdata>=2025.1,<2029
