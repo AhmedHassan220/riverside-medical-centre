@@ -2,17 +2,23 @@
 
 A local administrative database for fictional patient, staff, service and appointment records. The application is being reconstructed in five independent development phases using Python and SQLite.
 
-## Phase 2 — Administrative data management
+## Phase 3 — Appointment scheduling
 
-The Phase 1 relational database remains intact. Phase 2 adds parameterized create/read/update/delete operations for **patients**, **professionals**, and **services**, with search, audit records, schema constraints and a command-line tool.
+Phases 1 and 2 provide the relational database, administrative CRUD and
+command-line data management. Phase 3 adds appointment booking, conflict
+prevention, availability, rescheduling, cancellation, status changes, outcome
+records and audit logs. The new workflows are available through
+`scripts/appointments.py`.
 
-**The booking service, web interface and user login are not available yet.** They belong to Phases 3 and 4 respectively. Run commands only on fictional demonstration data.
+**The web interface, login and dashboards are still planned for Phase 4.**
+This repository remains a local synthetic-data demonstration.
 
 ### Requirements
 
 - Python **3.10 or newer** (SQLite is included with Python)
 - Git for cloning and checking version history
 - No third-party Python packages for Phases 1–2
+- Phase 3 uses the IANA `Europe/London` timezone. On Windows, install `tzdata`: `py -3 -m pip install -r requirements.txt` (also safe on Linux/macOS)
 
 ### Download this repository
 
@@ -68,6 +74,25 @@ python scripts/records.py --database riverside.sqlite3 delete patients 1
 
 Deletion is blocked by SQLite if another record references the item. Every successful create/update/delete is written to `audit_log`. Names and email addresses above are fictional. See `docs/DATA_MANAGEMENT.md` and `docs/data_queries.sql` for further examples.
 
+### Book and manage appointments (Phase 3)
+
+After creating a fictional patient, professional and service using the
+Phase 2 instructions below, check availability and book a future weekday:
+
+```bash
+python scripts/appointments.py --database riverside.sqlite3 available --professional 1 --service 1 --date 2026-12-02
+python scripts/appointments.py --database riverside.sqlite3 book --patient 1 --professional 1 --service 1 --start 2026-12-02T10:00
+python scripts/appointments.py --database riverside.sqlite3 list --status scheduled
+```
+
+Replace the example IDs and date with existing record IDs and a **future**
+Monday–Friday date before running. To cancel a booking, use
+`python scripts/appointments.py --database riverside.sqlite3 cancel 1`
+with its actual appointment ID. Completion and outcome recording require
+an appointment whose scheduled time has already begun. See
+[`docs/APPOINTMENTS.md`](docs/APPOINTMENTS.md) for the full command reference,
+office-hour rules, availability, rescheduling and outcome workflows.
+
 ### Database design
 
 | Table | Responsibility |
@@ -86,7 +111,7 @@ Relational constraints enforce references and valid values; booking overlap trig
 
 1. **Phase 1 — Foundation:** schema, SQLite initialization and integrity checks (complete)
 2. **Phase 2 — Data management:** parameterized repositories and CRUD (complete)
-3. **Phase 3 — Appointments:** scheduling rules, availability, cancellation and outcomes
+3. **Phase 3 — Appointments:** scheduling rules, availability, cancellation and outcomes (complete)
 4. **Phase 4 — Web application:** authentication, forms, dashboards and reports
 5. **Phase 5 — Final verification:** full regressions, setup guides and browser checks
 
