@@ -2,23 +2,73 @@
 
 A local administrative database for fictional patient, staff, service and appointment records. The application is being reconstructed in five independent development phases using Python and SQLite.
 
-## Phase 3 — Appointment scheduling
+## Phase 4 — Local web application
 
-Phases 1 and 2 provide the relational database, administrative CRUD and
-command-line data management. Phase 3 adds appointment booking, conflict
-prevention, availability, rescheduling, cancellation, status changes, outcome
-records and audit logs. The new workflows are available through
-`scripts/appointments.py`.
+The SQLite database, administrative CRUD, and Phase 3 scheduling are now
+available through a **local browser interface**. Phase 4 adds account login,
+administrator/receptionist permissions, patient and staff forms, appointment
+booking, availability, outcomes, audit trail, and operational SQL reports.
 
-**The web interface, login and dashboards are still planned for Phase 4.**
-This repository remains a local synthetic-data demonstration.
+The application is for **synthetic demonstration records only**. It is not
+approved for hosting publicly or processing real clinical information.
+
+### Start on Windows (PowerShell)
+
+1. Install Python 3.10+ and Git.
+2. Clone this private repository with an authorised GitHub account (below).
+3. Open PowerShell in the cloned folder and run:
+
+```powershell
+.\start_windows.ps1
+```
+
+If local PowerShell script execution is blocked, use the manual instructions
+in `docs/WEB_APPLICATION.md` instead of changing machine-wide settings.
+
+### Start on Linux/macOS
+
+```bash
+bash start_unix.sh
+```
+
+The launch scripts create a Python virtual environment, install dependencies,
+create the SQLite database if needed, and add **fictional** demo records. On
+first run, the setup prints an administrator password **once**; save it.
+Subsequent starts preserve existing accounts and database records.
+
+**Open:** http://127.0.0.1:8000/login
+
+Create a receptionist account locally (after setup):
+
+```bash
+# Linux/macOS:
+.venv/bin/python manage.py add-user --username reception --role receptionist
+# Windows (PowerShell):
+.\.venv\Scripts\python.exe manage.py add-user --username reception --role receptionist
+```
+
+The command prompts for a new password (minimum 12 characters).
+Administrator accounts manage professionals and services and view the audit
+trail. Receptionists manage patients and appointments, outcomes, availability,
+and reports; they cannot access administrator-only records.
+
+For **all automated tests** after installing test dependencies:
+
+```bash
+# Linux/macOS:
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m unittest discover -s tests -v
+# Windows: replace .venv/bin/python with .\.venv\Scripts\python.exe
+```
+
+See [Web application and setup guide](docs/WEB_APPLICATION.md).
 
 ### Requirements
 
 - Python **3.10 or newer** (SQLite is included with Python)
 - Git for cloning and checking version history
 - No third-party Python packages for Phases 1–2
-- Phase 3 uses the IANA `Europe/London` timezone. On Windows, install `tzdata`: `py -3 -m pip install -r requirements.txt` (also safe on Linux/macOS)
+- Phase 4 installs the FastAPI, Uvicorn, Jinja2, session and `tzdata` dependencies through `requirements.txt`
 
 ### Download this repository
 
@@ -29,9 +79,9 @@ cd riverside-medical-centre
 
 This repository is private. GitHub authentication and repository access are required.
 
-### Initialize and verify the database
+### Initialize and verify the database (Phase 1 command-line mode)
 
-The following commands work in PowerShell, Command Prompt, macOS or Linux when Python is available as `python`:
+The following commands work without web dependencies for the Phase 1 database checks. For the **full Phase 4 test suite**, install `requirements-dev.txt` and use the virtual-environment Python shown above:
 
 ```bash
 python scripts/init_db.py --database riverside.sqlite3
@@ -112,7 +162,7 @@ Relational constraints enforce references and valid values; booking overlap trig
 1. **Phase 1 — Foundation:** schema, SQLite initialization and integrity checks (complete)
 2. **Phase 2 — Data management:** parameterized repositories and CRUD (complete)
 3. **Phase 3 — Appointments:** scheduling rules, availability, cancellation and outcomes (complete)
-4. **Phase 4 — Web application:** authentication, forms, dashboards and reports
+4. **Phase 4 — Web application:** authentication, forms, dashboards and reports (complete)
 5. **Phase 5 — Final verification:** full regressions, setup guides and browser checks
 
 Only completed phases are pushed. Git records work performed in this repository, with actual commit timestamps; it does not recreate the earlier project's development history.
