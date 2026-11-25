@@ -97,8 +97,23 @@ CREATE TRIGGER IF NOT EXISTS appt_no_overlap_update BEFORE UPDATE OF
 """
 
 
+class ManagedConnection(sqlite3.Connection):
+    """Close connections on context exit, including on Windows.
+
+    sqlite3.Connection's built-in context manager commits/rolls back but does
+    NOT close the file handle, which prevents Windows from deleting temporary
+    SQLite databases during teardown.
+    """
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        try:
+            return super().__exit__(exc_type, exc_value, traceback)
+        finally:
+            self.close()
+
+
 def connect(path: str | Path = DEFAULT_DATABASE) -> sqlite3.Connection:
-    connection = sqlite3.connect(str(path), timeout=10)
+    connection = sqlite3.connect(str(path), timeout=10, factory=ManagedConnection)
     connection.row_factory = sqlite3.Row
     connection.execute('PRAGMA foreign_keys=ON')
     connection.execute('PRAGMA busy_timeout=5000')
