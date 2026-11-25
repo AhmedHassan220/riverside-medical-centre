@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}{{'Edit' if identifier else 'Add'}} {{title}} · Riverside{% endblock %}{% block content %}
+<div class="eyebrow">DATA MANAGEMENT / {{title|upper}}</div><div class="page-heading"><div><h1>{{'Edit' if identifier else 'Add'}} {{title[:-1] if title.endswith('s') else title}}</h1><p>All fields are validated before changes are saved.</p></div><a class="btn outline" href="/records/{{entity}}">← Back to {{title}}</a></div>
+{% if error %}<div class="alert" role="alert">{{error}}</div>{% endif %}
+<div class="form-shell"><form method="post" action="/records/{{entity}}/{{identifier|string+'/edit' if identifier else 'new'}}"><input type="hidden" name="_csrf" value="{{csrf}}">
+<div class="form-grid">{% for key,label,type in fields %}<div class="field {% if identifier and ((entity=='appointments' and key=='patient_id') or (entity=='appointment_records' and key=='appointment_id')) %}
+<input type="hidden" name="{{key}}" value="{{values.get(key)}}"><span class="hint">{{values.get(key)}} (fixed for this record)</span>
+{% elif type=='textarea' %}span2{% endif %}"><label for="{{key}}">{{label}}</label>
+{% if identifier and ((entity=='appointments' and key=='patient_id') or (entity=='appointment_records' and key=='appointment_id')) %}
+<input type="hidden" name="{{key}}" value="{{values.get(key)}}"><span class="hint">{{values.get(key)}} (fixed for this record)</span>
+{% elif type=='textarea' %}<textarea id="{{key}}" name="{{key}}" maxlength="600" rows="4">{{values.get(key) or ''}}</textarea>
+{% elif type in ['yesno','duration','status','patients','professionals','services','completed_appointments'] %}<select id="{{key}}" name="{{key}}" required>
+{% if type=='yesno' %}<option value="1" {% if values.get(key,1)|string == '1' %}selected{% endif %}>Yes</option><option value="0" {% if values.get(key)|string == '0' %}selected{% endif %}>No</option>
+{% elif type=='duration' %}{% for n in [15,30,60] %}<option value="{{n}}" {% if values.get(key)|string==n|string %}selected{% endif %}>{{n}} minutes</option>{% endfor %}
+{% elif type=='status' %}{% for n in (([values.get('status')] if identifier and values.get('status')!='scheduled' else ['scheduled','completed','cancelled','no_show']) if identifier else ['scheduled']) %}<option value="{{n}}" {% if values.get(key,'scheduled')==n %}selected{% endif %}>{{n.replace('_',' ')|title}}</option>{% endfor %}
+{% else %}<option value="">Choose {{label|lower}}…</option>{% for id,text in options.get(type,[]) %}<option value="{{id}}" {% if values.get(key)|string==id|string %}selected{% endif %}>{{text}}</option>{% endfor %}{% endif %}</select>
+{% else %}<input id="{{key}}" type="{{type}}" name="{{key}}" value="{{values.get(key) or ''}}" {% if key!='follow_up_date' %}required{% endif %} {% if type=='datetime-local' %}step="900"{% endif %}>
+{% endif %}</div>{% endfor %}</div>
+{% if entity=='patients' and identifier %}<p class="hint">Registered on: {{values.get('registered_on','—')}} (recorded automatically)</p>{% endif %}
+{% if entity=='appointments' %}<p class="hint">Monday–Friday, 09:00–17:00. Bookings must align to 15-minute intervals; duration comes from the service selected. Overlapping slots are blocked for both patient and professional.</p>{% endif %}
+<div class="form-actions"><button type="submit" class="btn primary">{{'Save changes' if identifier else 'Create record'}} →</button><a class="btn outline" href="/records/{{entity}}">Cancel</a></div></form></div>
+{% endblock %}

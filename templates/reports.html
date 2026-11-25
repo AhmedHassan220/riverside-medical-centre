@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Reports · Riverside{% endblock %}{% block content %}
+<div class="eyebrow">INSIGHTS / AGGREGATE SQL</div><div class="page-heading"><div><h1>Operational reports</h1><p>Summaries produced from JOIN, COUNT, SUM, AVG, MIN, MAX, GROUP BY and HAVING queries.</p></div></div>
+<div class="section-heading"><h2>Services activity</h2></div><p class="scroll-hint">Scroll horizontally to see all columns.</p><div class="panel table-scroll" role="region" aria-label="Report results" tabindex="0"><table><thead><tr><th>SERVICE</th><th>TOTAL APPOINTMENTS</th><th>COMPLETED</th><th>CANCELLED</th><th>AVERAGE DURATION</th></tr></thead><tbody>
+{% for r in stats.by_service %}<tr><td>{{r.service}}</td><td>{{r.appointments}}</td><td>{{r.completed}}</td><td>{{r.cancelled}}</td><td>{{r.avg_minutes if r.avg_minutes is not none else '—'}} min</td></tr>{% else %}<tr><td colspan="5">No services yet</td></tr>{% endfor %}
+</tbody></table></div>
+<div class="section-heading"><h2>Professional workload</h2></div><p class="scroll-hint">Scroll horizontally to see all columns.</p><div class="panel table-scroll" role="region" aria-label="Report results" tabindex="0"><table><thead><tr><th>PROFESSIONAL</th><th>APPOINTMENTS</th><th>FIRST</th><th>MOST RECENT</th></tr></thead><tbody>
+{% for r in stats.by_professional %}<tr><td>{{r.professional}}</td><td>{{r.appointments}}</td><td>{{r.first_appointment}}</td><td>{{r.last_appointment}}</td></tr>{% else %}<tr><td colspan="4">No assigned appointments yet</td></tr>{% endfor %}
+</tbody></table></div>
+<div class="section-heading"><h2>Appointment status</h2></div><p class="scroll-hint">Scroll horizontally to see all columns.</p><div class="panel table-scroll" role="region" aria-label="Report results" tabindex="0"><table><thead><tr><th>STATUS</th><th>COUNT</th></tr></thead><tbody>
+{% for r in stats.by_status %}<tr><td><span class="status">{{r.status}}</span></td><td>{{r.total}}</td></tr>{% else %}<tr><td colspan="2">No data yet</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

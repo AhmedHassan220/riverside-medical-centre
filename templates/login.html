@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block guest %}
+<div class="login-page"><div class="login-panel"><div class="mark">✚</div>
+<div class="eyebrow">DATABASE SYSTEMS · CPS7003</div>
+<h1>Riverside<br>Medical Centre</h1><p class="lead">A secure, database-driven administrative workspace for managing healthcare operations.</p>
+<div class="login-card"><h2>Welcome back</h2><p>Sign in with your local demonstration account.</p>
+{% if error %}<div class="alert">{{error}}</div>{% endif %}
+<form method="post" action="/login"><input type="hidden" name="_csrf" value="{{csrf}}">
+<label for="username">Username</label><input id="username" name="username" type="text" autocomplete="username" required autofocus>
+<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+<button class="btn primary full" type="submit">Sign in →</button></form></div>
+<p class="tiny login-note">Educational demonstration · All patients and records are fictional.</p></div>
+<div class="login-art"><div class="art-top">RMC <span>OPERATIONS PORTAL</span></div><div class="art-circle"><div class="art-cross">✚</div></div><div class="art-bottom">CLARITY IN CARE <span>2026 · SYSTEMS PROJECT</span></div></div></div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Overview · Riverside{% endblock %}{% block content %}
+<div class="eyebrow">YOUR WORKSPACE / OVERVIEW</div><div class="page-heading"><div><h1>Clinic dashboard</h1><p>Organised records. Clear schedules. Better administration.</p></div><a class="btn primary" href="/records/appointments/new">+ New appointment</a></div>
+<div class="metric-grid">
+<div class="metric"><span>Registered patients</span><strong>{{counts.patients}}</strong><small>Patient records</small></div>
+<div class="metric"><span>Healthcare professionals</span><strong>{{counts.professionals}}</strong><small>Staff directory</small></div>
+<div class="metric"><span>Appointments</span><strong>{{counts.appointments}}</strong><small>{{counts.upcoming}} scheduled upcoming</small></div>
+<div class="metric"><span>Recorded outcomes</span><strong>{{counts.appointment_records}}</strong><small>Administrative records</small></div>
+</div>
+<div class="section-heading"><h2>Recent appointments</h2><a href="/records/appointments">View all →</a></div>
+<p class="scroll-hint">Scroll horizontally to see all columns.</p><div class="panel table-scroll" role="region" aria-label="Recent appointments" tabindex="0"><table><thead><tr><th>REF</th><th>PATIENT</th><th>PROFESSIONAL</th><th>SERVICE</th><th>DATE / TIME</th><th>STATUS</th></tr></thead><tbody>
+{% for a in recent %}<tr><td><a href="/records/appointments/{{a.id}}/edit">#{{a.id}}</a></td><td>{{a.patient}}</td><td>{{a.professional}}</td><td>{{a.service}}</td><td>{{a.start_at.replace('T',' · ')}}</td><td><span class="status">{{a.status}}</span></td></tr>{% else %}<tr><td colspan="6">No appointments yet. Create your first appointment to start.</td></tr>{% endfor %}
+</tbody></table></div>
+<div class="quick-grid"><a class="quick" href="/records/patients/new"><b>＋ Register patient</b><span>Add a new patient profile →</span></a><a class="quick" href="/availability"><b>◷ Check availability</b><span>Find a professional for a time slot →</span></a><a class="quick" href="/reports"><b>▤ Operational reports</b><span>Explore SQL aggregates and trends →</span></a></div>
+{% endblock %}

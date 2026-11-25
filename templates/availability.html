@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Availability · Riverside{% endblock %}
+{% block content %}
+<div class="eyebrow">SCHEDULING / AVAILABILITY</div>
+<div class="page-heading"><div><h1>Check availability</h1>
+<p>Find available start times for a professional and service.</p></div></div>
+<div class="form-shell">
+<form action="/availability" method="get">
+  <div class="form-grid">
+    <div class="field"><label for="date">Appointment date</label>
+      <input id="date" name="date" type="date" value="{{date_value}}" required></div>
+    <div class="field"><label for="professional">Professional</label>
+      <select id="professional" name="professional" required>
+        <option value="">Select professional</option>
+        {% for id,label in choices.professionals %}
+        <option value="{{id}}" {% if professional|string == id|string %}selected{% endif %}>{{label}}</option>
+        {% endfor %}
+      </select></div>
+    <div class="field"><label for="service">Service</label>
+      <select id="service" name="service" required>
+        <option value="">Select service</option>
+        {% for id,label in choices.services %}
+        <option value="{{id}}" {% if service|string == id|string %}selected{% endif %}>{{label}}</option>
+        {% endfor %}
+      </select></div>
+  </div>
+  <div class="form-actions">
+    <button class="btn primary" type="submit">Find available slots →</button>
+  </div>
+</form></div>
+{% if error %}<div class="alert" role="alert">{{error}}</div>{% endif %}
+{% if date_value and not error %}
+<div class="section-heading"><h2>Available start times</h2>
+  <span>{{available|length}} found</span></div>
+<div class="panel"><div class="metric-grid">
+{% for start in available %}
+<div class="metric"><strong>{{start.replace('T',' · ')}}</strong>
+<small>Subject to booking confirmation</small></div>
+{% else %}
+<p>No unoccupied slots for this professional and service.</p>
+{% endfor %}
+</div></div>
+{% endif %}
+<p class="hint">Monday–Friday 09:00–17:00 Europe/London. All bookings
+must start on a 15-minute boundary. This is an educational local demonstration.</p>
+{% endblock %}

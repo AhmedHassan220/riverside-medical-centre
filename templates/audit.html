@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Audit trail · Riverside{% endblock %}{% block content %}
+<div class="eyebrow">ADMINISTRATION / CHANGE HISTORY</div><div class="page-heading"><div><h1>Audit trail</h1><p>A minimal record of database changes without storing patient data in audit entries.</p></div></div>
+<p class="scroll-hint">Scroll horizontally to see all columns.</p><div class="panel table-scroll" role="region" aria-label="Audit trail" tabindex="0"><table><thead><tr><th>WHEN (UTC)</th><th>USER</th><th>ACTION</th><th>ENTITY</th><th>RECORD #</th></tr></thead><tbody>{% for r in rows %}<tr><td>{{r.logged_at}}</td><td>{{r.actor}}</td><td>{{r.action|capitalize}}</td><td>{{r.entity}}</td><td>{{r.entity_id}}</td></tr>{% else %}<tr><td colspan="5">No changes yet.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}
