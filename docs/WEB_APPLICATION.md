@@ -96,9 +96,14 @@ of `python` if the system interpreter lacks dependencies.
 GitHub Actions also runs the test suite for pushes to `main` and pull requests
 on Windows and Ubuntu, using Python 3.11 and 3.12.
 
-## Safety boundaries and next phase
+## Safety boundaries and final verification
 
 The system is an educational prototype using synthetic examples only,
-not a secure production clinical system. Phase 5 covers full final verification,
-cross-browser checks, additional error/security review, performance evidence,
-and any remaining deliverables. Do not use real patient data.
+not a secure production clinical system. Phase 5 added final security,
+concurrency and real Chromium-family browser smoke tests, query integrity,
+performance measurements, and traceability documentation.
+
+Read `docs/FINAL_VERIFICATION.md` and `docs/SECURITY_REVIEW.md` for
+the completed evidence and explicit remaining limitations. No independent
+penetration testing, full cross-browser coverage or production load testing
+was performed. Do not use real patient data.

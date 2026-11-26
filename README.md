@@ -1,6 +1,42 @@
 # Riverside Medical Centre
 
-A local administrative database for fictional patient, staff, service and appointment records. The application is being reconstructed in five independent development phases using Python and SQLite.
+A local administrative database for fictional patient, staff, service and appointment records.
+The five-phase reconstruction was completed in this repository using Python,
+SQLite and a local FastAPI browser interface. All dates in Git history are
+actual reconstruction commit dates, not dates of original development.
+
+## Phase 5 — Final verification
+
+The five planned phases are complete for **local demonstration**. The final
+checks include **100 automated tests**, 8 real Brave/Chromium browser smoke
+steps, concurrency and security tests, SQL integrity/index evidence, and
+reproducible synthetic-data performance measurements. The Windows/Linux CI
+matrix on Python 3.11/3.12 must also pass for the final commit.
+
+Review [final verification](docs/FINAL_VERIFICATION.md),
+[security boundaries](docs/SECURITY_REVIEW.md),
+[synthetic query timings](docs/PERFORMANCE.md), and
+[requirements traceability](docs/REQUIREMENTS_TRACEABILITY.md), and
+[the five-day Git history record](docs/DEVELOPMENT_HISTORY.md).
+
+To reproduce SQL and query evidence:
+
+```bash
+python scripts/sql_evidence.py
+python scripts/performance.py --samples 75
+```
+
+To run a **real headless browser** check, first install the optional browser
+dependencies and Chromium, then execute the smoke script:
+
+```bash
+python -m pip install -r requirements-browser.txt
+python -m playwright install chromium
+python scripts/browser_smoke.py
+```
+
+Use the active virtual-environment Python if `python` lacks dependencies.
+These browser tools are optional; they are **not** required to launch the app.
 
 ## Phase 4 — Local web application
 
@@ -81,7 +117,7 @@ This repository is private. GitHub authentication and repository access are requ
 
 ### Initialize and verify the database (Phase 1 command-line mode)
 
-The following commands work without web dependencies for the Phase 1 database checks. For the **full Phase 4 test suite**, install `requirements-dev.txt` and use the virtual-environment Python shown above:
+The following commands work without web dependencies for the Phase 1 database checks. For the **full Phase 5 test suite**, install `requirements-dev.txt` and use the virtual-environment Python shown above:
 
 ```bash
 python scripts/init_db.py --database riverside.sqlite3
@@ -163,7 +199,7 @@ Relational constraints enforce references and valid values; booking overlap trig
 2. **Phase 2 — Data management:** parameterized repositories and CRUD (complete)
 3. **Phase 3 — Appointments:** scheduling rules, availability, cancellation and outcomes (complete)
 4. **Phase 4 — Web application:** authentication, forms, dashboards and reports (complete)
-5. **Phase 5 — Final verification:** full regressions, setup guides and browser checks
+5. **Phase 5 — Final verification:** security and concurrency regressions, actual browser smoke, SQL and performance evidence, setup guides (complete)
 
 Only completed phases are pushed. Git records work performed in this repository, with actual commit timestamps; it does not recreate the earlier project's development history.
 

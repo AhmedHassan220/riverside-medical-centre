@@ -1,4 +1,4 @@
-name: Riverside browser and database tests
+name: Riverside final database and web verification
 
 on:
   push:
@@ -25,5 +25,30 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements-dev.txt
-      - name: Run database, scheduling and browser-route regressions
+      - name: Run 100 database, scheduling, HTTP and security regressions
         run: python -m unittest discover -s tests -v
+      - name: Verify SQLite schema initialization
+        run: |
+          python scripts/init_db.py --database ci-verify.sqlite3
+          python scripts/init_db.py --database ci-verify.sqlite3 --check
+      - name: Verify joins, foreign keys, aggregates and indexed query plan
+        run: python scripts/sql_evidence.py
+      - name: Syntax-check Unix launcher
+        if: runner.os == 'Linux'
+        run: bash -n start_unix.sh
+      - name: Syntax-check Windows launcher
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            (Join-Path $PWD 'start_windows.ps1'), [ref]$tokens, [ref]$errors
+          ) | Out-Null
+          if ($errors.Count -gt 0) {
+            $errors | ForEach-Object { Write-Error $_ }
+            exit 1
+          }
+      - name: Reproduce small synthetic query benchmark
+        if: runner.os == 'Linux' && matrix.python-version == '3.12'
+        run: python scripts/performance.py --samples 15
